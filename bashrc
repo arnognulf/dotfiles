@@ -189,8 +189,10 @@ alias stress-ng="_ICON 🔥 stress-ng"
 alias delta='_ICON Δ _LOW_PRIO delta --light'
 alias apple2-vt100="o /usr/local/libexec/xscreensaver/apple2 -fast -program $SHELL -text"
 alias xterm="o xterm -fs 16 -fa Monospace"
+alias rxvt="o rxvt -fn 'xft:Monospace:pixelsize=32'"
 alias vt100-xterm="o xterm -fs 16 -fa Monospace -ti vt100 -tn vt100"
 alias vt220-xterm="o xterm -fs 16 -fa Monospace -ti vt220 -tn vt220"
+alias linux-xterm="o xterm -fs 16 -fa Monospace -ti vt100 -tn linux"
 alias compat-xterm="MONORAIL_COMPAT=1 o xterm -fs 16 -fa Monospace"
 alias vt52-xterm="o xterm -fs 16 -fa Monospace -ti vt52 -tn vt52"
 alias vt100-terminal-simulator="o vt52 $SHELL"
@@ -333,7 +335,7 @@ fi
 \repo "$@"
 }
 alias repo="_ICON 🪣 _REPO"
-export LESS='-Q -R'
+export LESS='-X -Q -F -R'
 alias gl="LESS='-Q -R --pattern ^(commit|diff)' git log -p"
 alias ga='git add -p'
 alias gr='git reflog'
@@ -684,6 +686,21 @@ set -o noclobber
 : "${*//+/ }"
 echo -e "${_//%/\\x}"
 }
+# .NET
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+# AWS SAM CLI	
+export SAM_CLI_TELEMETRY=0
+# Azure CLI	
+export AZURE_CORE_COLLECT_TELEMETRY=0
+# Gatsby	
+export GATSBY_TELEMETRY_DISABLED=1
+# Homebrew telemetry
+export HOMEBREW_NO_ANALYTICS=1
+# powershell telemetry
+export POWERSHELL_TELEMETRY_OPTOUT=1
+
+# Syncthing telemetry
+export STNOUPGRADE=1
 update_recent(){
 \mkdir -p ~/Recent
 \rm -f ~/Recent/*
@@ -718,6 +735,15 @@ tracker daemon -k
 /bin/rm -rf ~/.cache/tracker* ~/.local/share/tracker*
 }
 background_startup_tasks(){
+# disable go telemetry
+go telemetry off
+# Google Cloud SDK telemetry
+gcloud config set disable_usage_reporting true
+# Netlify CLI telemetry
+netlify --telemetry-disable
+[[ -f "$HOME/.hushlogin" ]] || : >"$HOME/.hushlogin"
+gsettings set org.gnome.desktop.media-handling automount false
+gsettings set org.gnome.desktop.media-handling automount-open false
 \mkdir -p ~/.cache/vim/backup/ ~/.cache/vim/swp/ ~/.cache/vim/undo/ ~/.local/share/Trash/files/ "$GOPATH"
 \ln -sf "$HOME/.local/share/Trash/files/" "$HOME/Trash"
 local TTY=$(tty)
