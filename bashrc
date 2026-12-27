@@ -123,9 +123,13 @@ else
 \echo "always"
 fi
 }
-if [[ $_MONORAIL_DUMB_TERMINAL ]];then
-NO_COLOR=1
-fi
+case $TERM in
+xterm*|alacritty|kitty|Eterm)
+:
+;;
+*)
+export NO_COLOR=1
+esac
 if type -P nvim >/dev/null;then
 EDITOR="nvim"
 alias nvim='_NO_MEASURE _ICON 📝 $EDITOR -N -u "${VIM}"/nvimrc -p '
@@ -605,8 +609,10 @@ cp -r --update=none "$SECOND_LAST_ITEM" "$LAST_ITEM"
 }
 alias cplast=_CP_LAST_ITEM
 _LOG(){
-# both stdin and stdout needs to be available for eg. `echo string|sudo tee /foo/bar` to work
-if [[ -t 0 ]] && [[ -t 1 ]];then
+# tee breaks under under logging
+if [[ "$1" = sudo && "$2" = tee ]];then
+"$@"
+else
 local TTY=$(tty)
 local LOGFILE="${TTY//\//_}"
 local LOGDIR="$HOME/.cache/logs"
@@ -629,8 +635,6 @@ then
 fi
 } &>/dev/null
 return $RETURN
-else
-"$@"
 fi
 }
 alias rawlog="_LOGFILE="rawlog-$(now).log" _BASHRC_RAWLOG=1 _LOG"
