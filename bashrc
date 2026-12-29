@@ -5,6 +5,11 @@ unset "PROMPT_COMMAND[*]"
 unset PROMPT_COMMAND
 if [[ $TERM == dumb ]]||[[ $TERM == vt50 ]];then
 stty iuclc
+elif [[ $TERM = linux ]];then
+:
+fi
+if [[ $DISPLAY ]];then
+	setxkbmap -option ctrl:nocaps
 fi
 if [[ "$TMUX" ]];then
 (setup_tmux(){
@@ -24,7 +29,7 @@ tmux bind-key -n M-$i select-window -t $i
 done
 }
 setup_tmux&)
-elif [ -z "$WAYLAND_DISPLAY" ]&&[ -z "$DISPLAY" ]&&[ -z "$SCHROOT_SESSION_ID" ]&&[ -x "/usr/bin/tmux" ];then
+elif [[ $SSH_CLIENT ]] || [ -z "$SCHROOT_SESSION_ID" ] && [ -x "/usr/bin/tmux" ];then
 read NUM </run/user/$UID/tmux-session
 NUM=${NUM-0}
 NUM=$((NUM+1))

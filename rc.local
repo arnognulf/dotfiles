@@ -1,0 +1,32 @@
+#!/bin/bash
+echo 1 >/sys/module/hid_apple/parameters/swap_fn_leftctrl
+echo 1 >/sys/module/hid_apple/parameters/swap_opt_cmd
+echo '1500' > '/proc/sys/vm/dirty_writeback_centisecs'
+echo 'on' > '/sys/bus/pci/devices/0000:73:00.1/power/control'
+for dev in /sys/bus/pci/devices/*/power/control
+do
+	#if [[ $dev = "/sys/bus/pci/devices/0000:73:00.1/power/control" ]];then
+	#	echo 'on' > $dev
+	#else
+	echo 'auto' > $dev
+	#fi
+done
+echo '0' > '/proc/sys/kernel/nmi_watchdog'
+
+echo 'auto' > '/sys/bus/usb/devices/5-6/power/control'
+echo 'auto' > '/sys/bus/usb/devices/5-1/power/control'
+echo 'auto' > '/sys/bus/usb/devices/5-3/power/control'
+echo 'auto' > '/sys/bus/usb/devices/5-5/power/control'
+ echo 'auto' > '/sys/bus/usb/devices/5-4/power/control'
+ echo '1' > '/sys/module/snd_hda_intel/parameters/power_save'
+for dev in '/sys/class/net/'*'/device/power/wakeup' 
+do
+ echo 'disabled' > $dev
+done
+for pref in /sys/devices/system/cpu/cpu?/cpufreq/energy_performance_preference
+do
+	echo power >$pref
+done
+echo 80 >/sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:1c/APP0001:00/battery_charge_limit
+dumpkeys | sed s/Caps_Lock/Control/ | loadkeys
+
